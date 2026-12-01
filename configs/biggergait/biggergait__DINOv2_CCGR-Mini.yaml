@@ -1,7 +1,7 @@
 data_cfg:
   dataset_name: CCGR-MINI
   # TODO
-  dataset_root: your_path # RGB videos prepared like CCPG by experiments/scripts/prepare_rgb.py
+  dataset_root: your_path # RGB frames prepared by experiments/scripts/prepare_rgb.py (fitted into 256x128, black padding)
   dataset_partition: ./datasets/CCGR-MINI/CCGR-MINI.json
   data_in_use: [True, False] # aligned-rgbs / ratios
   num_workers: 8

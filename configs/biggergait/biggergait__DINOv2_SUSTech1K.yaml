@@ -1,7 +1,7 @@
 data_cfg:
   dataset_name: SUSTech1K
   # TODO
-  dataset_root: your_path # RAW release crops prepared like CCPG by experiments/scripts/prepare_rgb.py
+  dataset_root: your_path # RAW release crops prepared by experiments/scripts/prepare_rgb.py (fitted into 256x128, black padding)
   dataset_partition: ./datasets/SUSTech1K/SUSTech1K.json
   data_in_use: [True, False] # aligned-rgbs / ratios
   num_workers: 8
