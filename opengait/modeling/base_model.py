@@ -465,4 +465,13 @@ class BaseModel(MetaModel, nn.Module):
                 dataset_name = model.cfgs['data_cfg']['test_dataset_name']
             except:
                 dataset_name = model.cfgs['data_cfg']['dataset_name']
-            return eval_func(info_dict, dataset_name, **valid_args)
+            results = eval_func(info_dict, dataset_name, **valid_args)
+
+            # BiggerGait: the embedding's parts are the layer heads' parts one after another (layer 1 first),
+            # so equal blocks of parts test each layer alone
+            if 'layers_in_embedding' in evaluator_cfg:
+                layers = np.split(info_dict['embeddings'], evaluator_cfg['layers_in_embedding'], axis=2)
+                for layer, embeddings in enumerate(layers, start=1):
+                    model.msg_mgr.log_info(f'Layer {layer} alone:')
+                    eval_func({**info_dict, 'embeddings': embeddings}, dataset_name, **valid_args)
+            return results
